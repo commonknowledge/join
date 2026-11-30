@@ -23,7 +23,7 @@ const init = () => {
   const sentryDsn = getEnvStr("SENTRY_DSN");
   Sentry.init({
     dsn: sentryDsn,
-    release: "1.4.47"
+    release: "1.4.48"
   });
 
   if (getEnv("USE_CHARGEBEE")) {

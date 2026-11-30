@@ -4,7 +4,7 @@ Tags: membership, subscription, join
 Contributors: commonknowledgecoop
 Requires at least: 5.4
 Tested up to: 7.0
-Stable tag: 1.4.47
+Stable tag: 1.4.48
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -107,6 +107,8 @@ Need help? Contact us at [hello@commonknowledge.coop](mailto:hello@commonknowled
 
 == Changelog ==
 
+= 1.4.48 =
+* Fix: a "Please call Stripe() with your publishable key" error on sites that do not use Stripe
 = 1.4.47 =
 * Fix: retrying a custom-amount join after a declined card failed with a Stripe idempotency error, because a new Stripe price was created on every attempt
 = 1.4.46 =
