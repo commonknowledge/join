@@ -40,8 +40,6 @@ import gocardless from "./images/gocardless.svg";
 import chargebee from "./images/chargebee.png";
 import stripe from "./images/stripe.png";
 
-import { loadStripe } from "@stripe/stripe-js";
-
 interface Stage {
   id: PageState["stage"];
   label: string;
@@ -65,9 +63,6 @@ let shouldRedirectToConfirm =
   (gcRedirect && gcBillingRequestId) ||
   (stripeRedirect && stripePaymentIntentId) ||
   (cbRedirect && cbHostedPageId);
-
-// @ts-ignore
-const stripePromise = loadStripe(getEnv("STRIPE_PUBLISHABLE_KEY"));
 
 const App = () => {
   let stages: Stage[] = [

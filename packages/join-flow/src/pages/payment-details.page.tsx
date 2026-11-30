@@ -329,8 +329,13 @@ const ChargebeePaymentPage: StagerComponent<FormSchema> = ({
 
 const convertCurrencyFromMajorToMinorUnits = (amount: number) => amount * 100;
 
+// Load Stripe lazily (only when the Stripe payment page is shown) and only once,
+// so <Elements> always receives the same promise across re-renders.
+let stripePromise: ReturnType<typeof loadStripe> | null = null;
+const getStripe = () =>
+  (stripePromise ??= loadStripe(getEnv("STRIPE_PUBLISHABLE_KEY") as string));
+
 const StripePaymentPage: StagerComponent<FormSchema> = ({ data, setData }) => {
-  const stripePromise = loadStripe(getEnv("STRIPE_PUBLISHABLE_KEY") as string);
   const plan = (getEnv("MEMBERSHIP_PLANS") as any[]).find(
     (plan) => plan.value === data.membership
   );
@@ -352,7 +357,7 @@ const StripePaymentPage: StagerComponent<FormSchema> = ({ data, setData }) => {
 
   return (
     <Elements
-      stripe={stripePromise}
+      stripe={getStripe()}
       options={{
         paymentMethodCreation: "manual",
         mode: isOneOffDonation ? "payment" : "subscription",
