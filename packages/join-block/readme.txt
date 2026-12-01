@@ -4,7 +4,7 @@ Tags: membership, subscription, join
 Contributors: commonknowledgecoop
 Requires at least: 5.4
 Tested up to: 7.0
-Stable tag: 1.4.48
+Stable tag: 1.4.49
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -107,6 +107,9 @@ Need help? Contact us at [hello@commonknowledge.coop](mailto:hello@commonknowled
 
 == Changelog ==
 
+= 1.4.49 =
+* Fix: the confirm step now says "Confirming your details…" while it submits, instead of "Confirm your details"
+* Fix: radio buttons were cut off on plans with a long description
 = 1.4.48 =
 * Fix: a "Please call Stripe() with your publishable key" error on sites that do not use Stripe
 = 1.4.47 =
