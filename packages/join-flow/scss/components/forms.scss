@@ -96,6 +96,9 @@ select.form-control {
 
 .custom-radio {
   display: inline-block;
+  // The radio sits in a flex row beside the plan text; without this, a
+  // description long enough to wrap squeezes it below 30px and clips the SVG.
+  flex-shrink: 0;
   width: 30px;
   height: 30px;
   background: url("graphics/radio.svg");
