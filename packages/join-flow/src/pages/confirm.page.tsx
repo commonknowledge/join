@@ -199,7 +199,11 @@ export const ConfirmationPage: StagerComponent<FormSchema> = ({
       onSubmit={form.handleSubmit(onSubmit)}
     >
       <section className="form-section mb-3">
-        <h2>Confirm your details</h2>
+        <h2>
+          {requestInFlight
+            ? "Confirming your details…"
+            : "Confirm your details"}
+        </h2>
         {requestInFlight ? (
           joiningSpinner
         ) : (
